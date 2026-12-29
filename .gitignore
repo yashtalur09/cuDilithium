@@ -1,0 +1,6 @@
+.idea/
+cmake-build-*/
+build/
+studio/__pycache__/
+studio/.mplcache/
+*.pyc

@@ -1,0 +1,23 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "cpu_cores": 16,
+  "python": "3.12.10",
+  "nvcc": "Cuda compilation tools, release 13.5, V13.5.79",
+  "gpu": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "driver": "555.97",
+    "util_pct": 0.0,
+    "mem_used_mib": 107.0,
+    "mem_total_mib": 6144.0,
+    "temp_c": 62.0,
+    "compute_cap": "8.6"
+  },
+  "created_utc": "2026-12-08T16:46:47.737206+00:00",
+  "run_id": "run_20261208_221646_a51e49",
+  "config": {
+    "trials": 3,
+    "max_batch": 1000000
+  }
+}

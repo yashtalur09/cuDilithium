@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cuDilithium Studio — GPU-Accelerated Post-Quantum Cryptography</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <!-- Full-screen Three.js 3D Visualization Backdrop -->
+    <canvas id="crypto-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+    <div id="binary-rain" class="binary-stream-bg" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         VIEW 1: FUTURISTIC ANIMATED LANDING PAGE
+         ========================================================= -->
+    <main id="landing-view" class="landing-view is-active">
+        <!-- Top Brand Header -->
+        <header class="landing-header">
+            <div class="brand-lockup">
+                <div class="brand-emblem" aria-hidden="true">
+                    <span class="emblem-ring"></span>
+                    <span class="emblem-core">q</span>
+                </div>
+                <div>
+                    <h1 class="brand-title">cuDilithium Studio</h1>
+                    <p class="brand-subtitle">GPU-Accelerated Post-Quantum Cryptography</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <div class="mode-pills" role="group" aria-label="Dilithium Security Mode">
+                    <button class="mode-pill is-selected" data-mode="2">Dilithium-2</button>
+                    <button class="mode-pill" data-mode="3">Dilithium-3</button>
+                    <button class="mode-pill" data-mode="5">Dilithium-5</button>
+                </div>
+                <div class="gpu-pill" id="landing-gpu-pill">
+                    <span class="pulse-dot"></span>
+                    <span id="landing-gpu-label">Detecting CUDA GPU...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Central Interactive Pipeline Stage & Scientific HUD -->
+        <section class="pipeline-stage-container" aria-label="Cryptographic Processing Pipeline">
+            <!-- Stage Stepper Rail -->
+            <nav class="pipeline-rail" aria-label="Pipeline Stages">
+                <button class="rail-node is-active" data-stage="0">
+                    <span class="rail-num">01</span>
+                    <span class="rail-text">
+                        <strong>Message Input</strong>
+                        <small>UTF-8 &amp; binary stream</small>
+                    </span>
+                </button>
+                <span class="rail-connector"></span>
+                <button class="rail-node" data-stage="1">
+                    <span class="rail-num">02</span>
+                    <span class="rail-text">
+                        <strong>FIPS-202 Hash</strong>
+                        <small>SHAKE-256 seeds &amp; &mu;</small>
+                    </span>
+                </button>
+                <span class="rail-connector"></span>
+                <button class="rail-node" data-stage="2">
+                    <span class="rail-num">03</span>
+                    <span class="rail-text">
+                        <strong>Polynomial NTT</strong>
+                        <small>R<sub>q</sub> butterfly transform</small>
+                    </span>
+                </button>
+                <span class="rail-connector"></span>
+                <button class="rail-node" data-stage="3">
+                    <span class="rail-num">04</span>
+                    <span class="rail-text">
+                        <strong>CUDA Parallel</strong>
+                        <small>Blocks, warps &amp; sampling</small>
+                    </span>
+                </button>
+                <span class="rail-connector"></span>
+                <button class="rail-node" data-stage="4">
+                    <span class="rail-num">05</span>
+                    <span class="rail-text">
+                        <strong>Signature Gen</strong>
+                        <small>Converge &sigma; = (c&#771;, z, h)</small>
+                    </span>
+                </button>
+                <span class="rail-connector"></span>
+                <button class="rail-node" data-stage="5">
+                    <span class="rail-num">06</span>
+                    <span class="rail-text">
+                        <strong>Verification</strong>
+                        <small>Check against pk &amp; m</small>
+                    </span>
+                </button>
+            </nav>
+
+            <!-- Central Scientific Visualization & Telemetry Card -->
+            <div class="central-hud" id="central-hud">
+                <div class="hud-top-bar">
+                    <div class="stage-badge" id="stage-badge">STAGE 01 / 06 &middot; INPUT STREAM</div>
+                    <div class="stage-distinction" id="stage-distinction">
+                        Module-LWE Post-Quantum Signature Pipeline
+                    </div>
+                </div>
+
+                <div class="hud-grid">
+                    <!-- Left: Explanation & Live Math -->
+                    <div class="hud-narrative">
+                        <h2 id="stage-title" class="stage-title">Message Input Stream</h2>
+                        <p id="stage-desc" class="stage-desc"></p>
+
+                        <div class="math-callout" id="stage-math"></div>
+
+                        <div class="message-input-box">
+                            <label for="user-message-input">Interactive Input Message <code>m</code></label>
+                            <input
+                                id="user-message-input"
+                                type="text"
+                                maxlength="64"
+                                value="Post-Quantum CUDA Dilithium"
+                                spellcheck="false"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Stage-Specific Animated Diagram -->
+                    <div class="hud-visualizer" id="stage-visualizer">
+                        <!-- Dynamically rendered per stage by app.js -->
+                    </div>
+                </div>
+
+                <!-- Pipeline Progress & Playback Bar -->
+                <div class="hud-playback">
+                    <div class="playback-buttons">
+                        <button id="btn-prev" class="icon-btn" title="Previous Stage">&#9664;</button>
+                        <button id="btn-play-pause" class="icon-btn primary-icon" title="Play / Pause">&#10074;&#10074;</button>
+                        <button id="btn-next" class="icon-btn" title="Next Stage">&#9654;</button>
+                        <button id="btn-replay" class="text-btn">Replay Pipeline</button>
+                    </div>
+                    <div class="progress-track" aria-hidden="true">
+                        <div class="progress-fill" id="pipeline-progress-fill"></div>
+                    </div>
+                    <div class="mode-telemetry" id="mode-telemetry">
+                        q = 8380417 &middot; N = 256 &middot; (k, &ell;) = (4, 4) &middot; |&sigma;| = 2,420 B
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Banner (unlocks / highlights upon stage 6 completion) -->
+            <div class="completion-banner" id="completion-banner" hidden>
+                <span class="verified-chip">&#10003; VERIFICATION COMPLETE</span>
+                <span>All 6 post-quantum stages verified. Ready to benchmark on your CUDA GPU.</span>
+            </div>
+
+            <!-- Primary Landing CTAs -->
+            <div class="cta-row">
+                <button id="btn-launch-studio" class="btn-primary-glow">
+                    <span>Launch Benchmark Studio</span>
+                    <span class="btn-arrow">&rarr;</span>
+                </button>
+                <button id="btn-explore-crypto" class="btn-secondary-glass">
+                    Explore Cryptography
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         EXPLORE CRYPTOGRAPHY MODAL / DRAWER
+         ========================================================= -->
+    <aside id="crypto-drawer" class="crypto-drawer" hidden aria-label="Cryptography Deep Dive">
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <div>
+                    <span class="stage-badge">TECHNICAL ARCHITECTURE</span>
+                    <h2>Inside cuDilithium Cryptography</h2>
+                </div>
+                <button id="btn-close-drawer" class="icon-btn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="drawer-body">
+                <p class="drawer-lead">
+                    <strong>CRYSTALS-Dilithium (NIST ML-DSA)</strong> is a lattice-based digital signature scheme whose security rests on the hardness of Module Learning With Errors (M-LWE) and Module Short Integer Solution (M-SIS) over the ring
+                    <code>R<sub>q</sub> = &#8484;<sub>8380417</sub>[X] / (X<sup>256</sup> + 1)</code>.
+                </p>
+
+                <div class="drawer-callout">
+                    <strong>Why Hashing Alone Is Never a Dilithium Signature:</strong>
+                    SHAKE-128 and SHAKE-256 (FIPS-202) only expand public matrix seeds (<code>&rho;</code>), derive the message representative (<code>&mu; = CRH(tr || m)</code>), and sample the challenge polynomial (<code>c</code>). The actual signature <code>&sigma; = (c&#771;, z, h)</code> requires computing <code>z = y + c&middot;s<sub>1</sub></code> in the NTT domain, running <strong>rejection sampling</strong> to leak zero secret information, and compressing high-order bits with <code>MakeHint</code>.
+                </div>
+
+                <div class="drawer-cards">
+                    <article class="info-card">
+                        <h3>1. FIPS-202 Sponge (<code>src/fips202/fips202.cu</code>)</h3>
+                        <p>GPU-parallel Keccak-f[1600] expands matrix <code>A &isin; R<sub>q</sub><sup>k&times;&ell;</sup></code> from 32-byte seed <code>&rho;</code> and masks <code>y</code> from <code>&rho;'</code>.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>2. Radix-2 / Radix-8 NTT (<code>src/ntt.cu</code>)</h3>
+                        <p>Transforms 256-coefficient polynomials using primitive 512th root <code>&zeta; = 1753</code> so polynomial multiplication drops from <code>O(N&sup2;)</code> to <code>O(N log N)</code> in shared memory.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>3. Batched Sign &amp; Rejection Loop (<code>src/sign.cu</code>)</h3>
+                        <p>Uses a lookup table (<code>exec_threshold = 2048</code>) and multi-stream OpenMP scheduling so rejected candidates iterate without stalling accepted signatures.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>4. Parallel Verification (<code>src/verify.cu</code>)</h3>
+                        <p>Reconstructs <code>w'<sub>1</sub> = UseHint(h, A&middot;z &minus; c&middot;t<sub>1</sub>&middot;2<sup>13</sup>)</code> and confirms <code>H(&mu; || w'<sub>1</sub>) == c&#771;</code> plus norm bounds <code>||z||<sub>&infin;</sub> &lt; &gamma;<sub>1</sub> &minus; &beta;</code>.</p>
+                    </article>
+                </div>
+
+                <h3>Parameter Sets (from <code>include/params.h</code>)</h3>
+                <table class="params-table">
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>(k, &ell;)</th>
+                            <th>&gamma;<sub>1</sub></th>
+                            <th>&beta;</th>
+                            <th>Public Key</th>
+                            <th>Secret Key</th>
+                            <th>Signature</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dilithium-2</td>
+                            <td>(4, 4)</td>
+                            <td>2<sup>17</sup></td>
+                            <td>78</td>
+                            <td>1,312 B</td>
+                            <td>2,528 B</td>
+                            <td>2,420 B</td>
+                        </tr>
+                        <tr>
+                            <td>Dilithium-3</td>
+                            <td>(6, 5)</td>
+                            <td>2<sup>19</sup></td>
+                            <td>196</td>
+                            <td>1,952 B</td>
+                            <td>4,000 B</td>
+                            <td>3,293 B</td>
+                        </tr>
+                        <tr>
+                            <td>Dilithium-5</td>
+                            <td>(8, 7)</td>
+                            <td>2<sup>19</sup></td>
+                            <td>120</td>
+                            <td>2,592 B</td>
+                            <td>4,864 B</td>
+                            <td>4,595 B</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         VIEW 2: SCIENTIFIC RESEARCH BENCHMARK STUDIO DASHBOARD
+         ========================================================= -->
+    <section id="dashboard-view" class="dashboard-view" hidden>
+        <header class="dash-header">
+            <div class="dash-brand">
+                <button id="btn-back-intro" class="btn-secondary-glass small-btn">&larr; Pipeline Intro</button>
+                <div>
+                    <h2>cuDilithium Studio — Research Benchmark &amp; Visualization</h2>
+                    <p class="dash-sub" id="dash-gpu-summary">Connecting to local GPU runner...</p>
+                </div>
+            </div>
+            <div class="dash-actions">
+                <select id="run-selector" class="studio-select" title="Select Benchmark Run"></select>
+                <select id="compare-selector" class="studio-select" title="Compare Against Run">
+                    <option value="">Compare run (none)</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="research-sections">
+            <!-- 1. Automated Benchmark Suite -->
+            <section class="dash-card">
+                <div class="card-head">
+                    <h3>1. Automated Benchmark Suite</h3>
+                    <span class="tag-cyan" id="suite-status-pill">IDLE</span>
+                </div>
+                <div class="suite-controls-grid">
+                    <div class="control-group">
+                        <span class="ctrl-label">Experiment Groups</span>
+                        <label class="chk"><input type="checkbox" class="grp-chk" value="batch_sweep" checked /> Batch Sweep (1–100M, VRAM-guarded) + CPU SHAKE-256</label>
+                        <label class="chk"><input type="checkbox" class="grp-chk" value="mlen_sweep" checked /> Message Length (32 B – 4 KB)</label>
+                        <label class="chk"><input type="checkbox" class="grp-chk" value="stream_sweep" checked /> CUDA Streams (1, 2, 4, 8)</label>
+                        <label class="chk"><input type="checkbox" class="grp-chk" value="kernel_micro" checked /> Kernel Microbenchmarks (NTT / RejSamp)</label>
+                        <label class="chk"><input type="checkbox" class="grp-chk" value="unsupported" /> Include Unimplemented Notes (Falcon, SLH-DSA)</label>
+                    </div>
+                    <div class="control-group">
+                        <span class="ctrl-label">Algorithms &amp; Trials</span>
+                        <div class="inline-chks">
+                            <label class="chk"><input type="checkbox" class="mode-chk" value="2" checked /> ML-DSA-44</label>
+                            <label class="chk"><input type="checkbox" class="mode-chk" value="3" checked /> ML-DSA-65</label>
+                            <label class="chk"><input type="checkbox" class="mode-chk" value="5" checked /> ML-DSA-87</label>
+                        </div>
+                        <label class="ctrl-inline">Trials / config:
+                            <input id="suite-trials" type="number" min="1" max="20" value="4" class="num-input" />
+                        </label>
+                        <label class="ctrl-inline">Max Batch:
+                            <select id="suite-max-batch" class="studio-select">
+                                <option value="10000">10^4 (10K)</option>
+                                <option value="100000">10^5 (100K)</option>
+                                <option value="1000000" selected>10^6 (1M — Chunked GPU)</option>
+                                <option value="10000000">10^7 (10M — Long Run)</option>
+                            </select>
+                        </label>
+                        <div class="suite-btn-row">
+                            <button id="btn-suite-start" class="btn-primary-glow small-btn">Run Selected / Full Suite</button>
+                            <button id="btn-suite-cancel" class="btn-danger small-btn" disabled>Cancel</button>
+                            <button id="btn-suite-resume" class="btn-secondary-glass small-btn" disabled>Resume Checkpoint</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Execution Console -->
+                <div class="live-console-grid">
+                    <div class="tele-item"><span>Exp ID</span><strong id="lv-exp">-</strong></div>
+                    <div class="tele-item"><span>Algorithm</span><strong id="lv-algo">-</strong></div>
+                    <div class="tele-item"><span>Backend</span><strong id="lv-backend">-</strong></div>
+                    <div class="tele-item"><span>Batch / Reps</span><strong id="lv-batch">0 / 0</strong></div>
+                    <div class="tele-item"><span>Progress</span><strong id="lv-prog">0 / 0</strong></div>
+                    <div class="tele-item"><span>Throughput</span><strong id="lv-tp">0 op/s</strong></div>
+                    <div class="tele-item"><span>GPU Util / VRAM</span><strong id="lv-gpu">0% / 0 MiB</strong></div>
+                    <div class="tele-item"><span>Elapsed</span><strong id="lv-elapsed">0.0 s</strong></div>
+                </div>
+                <pre class="console-output" id="suite-logs">Select a run above or start a new automated sweep.</pre>
+            </section>
+
+            <!-- 2. Experiment Summary -->
+            <section class="dash-card">
+                <div class="card-head">
+                    <h3>2. Experiment Summary</h3>
+                    <span class="tag-purple" id="meta-hw-badge">Hardware Metadata</span>
+                </div>
+                <div class="summary-kpis" id="summary-kpis">
+                    <div class="kpi-box"><span>Completed</span><strong id="kpi-total">0</strong></div>
+                    <div class="kpi-box kpi-ok"><span>Successful</span><strong id="kpi-ok">0</strong></div>
+                    <div class="kpi-box kpi-warn"><span>Skipped / Unsupported</span><strong id="kpi-skip">0</strong></div>
+                    <div class="kpi-box kpi-err"><span>Failed / Errors</span><strong id="kpi-fail">0</strong></div>
+                </div>
+                <div id="compare-summary-box" class="compare-box" hidden></div>
+                <div id="metadata-box" class="metadata-box"></div>
+            </section>
+
+            <!-- 3. Performance Comparison — Primary White-Background Graph Gallery -->
+            <section class="dash-card">
+                <div class="card-head">
+                    <h3>3. Performance Comparison — Research Graph Gallery</h3>
+                    <span class="tag-cyan" id="gallery-count-tag">0 charts</span>
+                </div>
+                <div class="plot-gallery-grid" id="plot-gallery-grid">
+                    <div class="chart-empty">No generated PNG plots yet. Run the suite or pick a saved run.</div>
+                </div>
+            </section>
+
+            <!-- 4. Detailed Results — Filterable & Sortable Table -->
+            <section class="dash-card">
+                <div class="card-head">
+                    <h3>4. Detailed Results</h3>
+                    <div class="table-filters">
+                        <select id="flt-algo" class="studio-select"><option value="">All Algorithms</option></select>
+                        <select id="flt-backend" class="studio-select"><option value="">All Backends</option></select>
+                        <select id="flt-group" class="studio-select"><option value="">All Experiment Types</option></select>
+                        <select id="flt-batch" class="studio-select"><option value="">All Batch Sizes</option></select>
+                    </div>
+                </div>
+                <div class="results-table-wrap">
+                    <table class="research-table" id="research-table">
+                        <thead>
+                            <tr>
+                                <th data-col="algorithm">Algorithm</th>
+                                <th data-col="param_set">Parameter Set</th>
+                                <th data-col="backend">Backend</th>
+                                <th data-col="operation">Operation</th>
+                                <th data-col="batch">Batch Size</th>
+                                <th data-col="mlen">Msg Len</th>
+                                <th data-col="trials">Trials</th>
+                                <th data-col="mean_us">Mean (ms)</th>
+                                <th data-col="median_us">Median (ms)</th>
+                                <th data-col="stddev_us">Std Dev (ms)</th>
+                                <th data-col="throughput_ops_s">Throughput</th>
+                                <th data-col="speedup">Speedup</th>
+                                <th data-col="prep_us">Prep (ms)</th>
+                                <th data-col="transfer_us">Transfer (us)</th>
+                                <th data-col="kernel_us">Kernel (us)</th>
+                                <th data-col="vram_alloc_mib">Memory (MiB)</th>
+                                <th data-col="errors">Errors</th>
+                                <th data-col="status">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="research-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. Research Findings & 6. Export Results -->
+            <div class="bottom-two-col">
+                <section class="dash-card">
+                    <div class="card-head">
+                        <h3>5. Research Findings</h3>
+                        <span class="tag-purple">Auto-Derived</span>
+                    </div>
+                    <ul class="findings-list" id="findings-list"></ul>
+                </section>
+
+                <section class="dash-card">
+                    <div class="card-head">
+                        <h3>6. Export Results</h3>
+                        <span class="tag-cyan">CSV / JSON / PNG</span>
+                    </div>
+                    <p class="card-note">Download complete raw per-trial data, statistical summaries, and publication-grade PNG charts.</p>
+                    <div class="export-buttons" id="export-buttons">
+                        <a id="exp-summary-csv" class="btn-secondary-glass small-btn" download>Download summary.csv</a>
+                        <a id="exp-raw-csv" class="btn-secondary-glass small-btn" download>Download raw_trials.csv</a>
+                        <a id="exp-results-json" class="btn-secondary-glass small-btn" download>Download results.json</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- Click-to-Zoom Lightbox Modal -->
+    <div id="plot-lightbox" class="plot-lightbox" hidden>
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <div class="lightbox-bar">
+                <span id="lightbox-title" class="lightbox-title"></span>
+                <div class="lightbox-actions">
+                    <a id="lightbox-download" class="btn-secondary-glass small-btn" download>Download PNG</a>
+                    <button id="lightbox-close" class="icon-btn">&times;</button>
+                </div>
+            </div>
+            <img id="lightbox-img" src="" alt="Zoomed Research Plot" />
+        </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
