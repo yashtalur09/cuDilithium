@@ -1,0 +1,7 @@
+# cuDilithium Studio (web server & benchmark plot generation)
+matplotlib>=3.8
+numpy>=1.24
+
+# Analysis notebook (results/plot.ipynb)
+pandas>=2.0
+seaborn>=0.13
